@@ -1,0 +1,14 @@
+# Never send secrets or build output into the Docker build context
+.env
+.env.*
+!.env.example
+*.log
+target/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+frontend/node_modules/
+frontend/dist/
+docker-compose.override.yml

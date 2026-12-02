@@ -1,0 +1,23 @@
+CREATE TABLE complaints(
+ id BIGSERIAL PRIMARY KEY, complaint_number VARCHAR(40) NOT NULL UNIQUE,
+ passenger_id BIGINT NOT NULL REFERENCES users(id), category_id BIGINT REFERENCES categories(id),
+ subcategory_id BIGINT REFERENCES subcategories(id), department_id BIGINT REFERENCES departments(id),
+ assigned_officer_id BIGINT REFERENCES users(id), train_number VARCHAR(30), pnr VARCHAR(30), coach VARCHAR(20),
+ berth VARCHAR(20), station VARCHAR(120), journey_date DATE, language VARCHAR(10), description TEXT NOT NULL,
+ priority VARCHAR(30) NOT NULL DEFAULT 'MEDIUM', status VARCHAR(30) NOT NULL DEFAULT 'SUBMITTED',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE attachments(
+ id BIGSERIAL PRIMARY KEY, complaint_id BIGINT NOT NULL REFERENCES complaints(id) ON DELETE CASCADE,
+ file_name VARCHAR(255) NOT NULL, content_type VARCHAR(100) NOT NULL, storage_path VARCHAR(1000) NOT NULL,
+ type VARCHAR(20) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE status_history(
+ id BIGSERIAL PRIMARY KEY, complaint_id BIGINT NOT NULL REFERENCES complaints(id) ON DELETE CASCADE,
+ old_status VARCHAR(30), new_status VARCHAR(30) NOT NULL, changed_by BIGINT REFERENCES users(id),
+ note TEXT, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE feedback(
+ id BIGSERIAL PRIMARY KEY, complaint_id BIGINT NOT NULL UNIQUE REFERENCES complaints(id) ON DELETE CASCADE,
+ rating INT NOT NULL CHECK(rating BETWEEN 1 AND 5), comment TEXT, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,3 @@
+ALTER TABLE complaints
+  ADD COLUMN IF NOT EXISTS passenger_email VARCHAR(255),
+  ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMP;

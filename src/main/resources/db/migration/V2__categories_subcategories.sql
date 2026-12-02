@@ -1,0 +1,10 @@
+CREATE TABLE categories(id BIGSERIAL PRIMARY KEY,name VARCHAR(100) NOT NULL UNIQUE);
+CREATE TABLE subcategories(id BIGSERIAL PRIMARY KEY,name VARCHAR(120) NOT NULL,category_id BIGINT NOT NULL REFERENCES categories(id) ON DELETE CASCADE);
+INSERT INTO categories(name) VALUES ('Cleanliness'),('Security'),('Food'),('Medical'),('Coach / Seat'),('Water / Toilet'),('Electrical'),('Other');
+INSERT INTO subcategories(name,category_id) SELECT 'Coach cleanliness',id FROM categories WHERE name='Cleanliness';
+INSERT INTO subcategories(name,category_id) SELECT 'Toilet cleanliness',id FROM categories WHERE name='Cleanliness';
+INSERT INTO subcategories(name,category_id) SELECT 'Theft',id FROM categories WHERE name='Security';
+INSERT INTO subcategories(name,category_id) SELECT 'Safety/security',id FROM categories WHERE name='Security';
+INSERT INTO subcategories(name,category_id) SELECT 'Food/catering',id FROM categories WHERE name='Food';
+INSERT INTO subcategories(name,category_id) SELECT 'Medical assistance',id FROM categories WHERE name='Medical';
+INSERT INTO subcategories(name,category_id) SELECT 'Seat/berth/coach issue',id FROM categories WHERE name='Coach / Seat';
