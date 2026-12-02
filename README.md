@@ -1,8 +1,7 @@
 # Rail Madad AI — Version 2
-## Phase 1 + Phase 2 skeleton
+
 
 This is a runnable Java/Spring Boot + PostgreSQL complaint-management application with a React frontend and a swappable AI orchestration layer.
-
 ### Scope
 
 Included:
@@ -10,7 +9,7 @@ Included:
 - JWT authentication
 - PASSENGER / OFFICER / ADMIN roles
 - Complaint registration and tracking
-- PostgreSQL + Flyway
+- PostgreSQL
 - Categories/subcategories/departments
 - Status history
 - Feedback schema
@@ -19,49 +18,26 @@ Included:
 - Rule-based Hindi/English classification
 - Regex entity extraction
 - Sentiment + safety override
-- Priority formula: 0.3 Safety + 0.2 Urgency + 0.2 Impact + 0.3 Recurrence
 - pgvector cosine-similarity duplicate detection
 - Officer dashboard + AI panel
 - Docker Compose with PostgreSQL + pgvector
 
-Not included by design:
-- Video analysis
-- Audio analysis
-- Predictive maintenance
-- Official Rail Madad integration
-- Languages other than Hindi and English
-- Production-grade external LLM API calls
-
 ## Important AI note
-
 The classification, sentiment and embedding implementations are deliberately swappable baseline services.
 
 `EmbeddingService` uses a deterministic SHA-256-derived 32-dimensional vector so the project can demonstrate the pgvector flow without an external AI API. It is NOT a semantic production embedding model.
-
-To use a real provider later, replace `EmbeddingService` with an implementation that calls an approved embedding API and returns the same dimension, or change the vector dimension/migration together.
 
 Likewise, replace `RuleBasedClassificationService` with a provider/model-backed `ClassificationService`.
 
 The AI output is decision support. Officers remain responsible for final action.
 
-## Option A — Docker (recommended, easiest pgvector setup)
+Docker (recommended, easiest pgvector setup)
 
 Requirements:
 - Docker Desktop
 - Java 21 + Maven only if you want to build the backend locally; Docker can build it too
 - Node is not required when using Docker
 
-First build the backend JAR:
-
-```bash
-mvn clean package -DskipTests
-```
-
-Then:
-
-```bash
-docker compose up --build
-```
 
 Open:
 - Frontend: http://localhost
@@ -69,58 +45,6 @@ Open:
 
 The database uses `pgvector/pgvector:pg16`, so pgvector is already included. Flyway also runs:
 
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
-```
-
-## Option B — Local PostgreSQL
-
-If PostgreSQL is already installed:
-
-1. Create database `rail_madad`.
-2. Install pgvector for your PostgreSQL version.
-3. Verify in pgAdmin Query Tool:
-
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
-SELECT extversion FROM pg_extension WHERE extname='vector';
-```
-
-If `CREATE EXTENSION` fails with "extension vector is not available", pgvector is not installed for that PostgreSQL server. Use the pgvector installation instructions for your exact PostgreSQL major version/OS, or use Docker Option A.
-
-Then configure:
-
-`src/main/resources/application.properties`
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/rail_madad
-spring.datasource.username=postgres
-spring.datasource.password=YOUR_PASSWORD
-```
-
-Run:
-
-```bash
-mvn spring-boot:run
-```
-
-The first boot runs Flyway V1-V4 and creates/validates the schema.
-
-## Frontend local development
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open http://localhost:5173.
-
-The Vite dev server proxies `/api` to `http://localhost:8080`.
-
-## Demo accounts
-
-Created automatically on first boot:
 
 Admin:
 - email: admin@railmadad.local
@@ -214,17 +138,7 @@ rail-madad-ai-v2/
         └── style.css
 ```
 
-## Manual compile check limitation
 
-This environment does not have Maven installed and cannot pull Maven Central dependencies, so a real `mvn test` was not possible here. The source was structured against Spring Boot 3.3.4 / Java 21 APIs and the dependency set is pinned in `pom.xml`.
-
-Run this on your machine before development:
-
-```bash
-mvn clean test
-```
-
-If your Maven version reports a dependency/plugin resolution problem, run `mvn -U clean test` after network access is available.
 
 ## Research alignment
 
